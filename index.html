@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modernizáció Kora - Prémium Tananyag</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #0F172A; 
+            --accent: #2563EB; 
+            --bg: #F8FAFC; 
+            --surface: #FFFFFF; 
+            --text-main: #0F172A;
+        }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            line-height: 1.7; 
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--primary); }
+        .card { 
+            background: var(--surface); 
+            border-radius: 24px; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); 
+            border: 1px solid #E2E8F0; 
+        }
+        .keyword { 
+            background-color: #DBEAFE; 
+            color: #1E40AF; 
+            padding: 2px 10px; 
+            border-radius: 8px; 
+            font-weight: 800; 
+        }
+        .nav-btn { 
+            padding: 10px 20px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            transition: all 0.3s; 
+            background: white; 
+            border: 2px solid #E2E8F0; 
+            color: var(--text-main);
+        }
+        .nav-btn.active { 
+            background-color: var(--accent); 
+            color: white; 
+            border-color: var(--accent); 
+        }
+        .quiz-opt { 
+            width: 100%; 
+            text-align: left; 
+            padding: 16px; 
+            border: 2px solid #E2E8F0; 
+            border-radius: 16px; 
+            transition: all 0.2s; 
+            margin-bottom: 10px; 
+            font-weight: 700; 
+            background: white;
+            color: var(--text-main);
+        }
+        .quiz-opt:hover:not(:disabled) { 
+            border-color: var(--accent); 
+            background: #F0F9FF; 
+        }
+        .source-box { 
+            background: #F8FAFC; 
+            border-left: 6px solid var(--accent); 
+            padding: 30px; 
+            font-style: italic; 
+            border-radius: 12px; 
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        strong { color: var(--primary); font-weight: 800; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+<div class="max-w-6xl mx-auto">
+    <header class="text-center mb-10">
+        <h1 class="text-5xl mb-3">Nemzetállamok és Modernizáció</h1>
+        <p class="text-blue-700 font-bold tracking-widest uppercase text-sm">Digitális Oktatási Platform</p>
+    </header>
+
+    <nav class="flex flex-wrap justify-center gap-3 mb-10">
+        <button onclick="show('summary')" id="btn-summary" class="nav-btn active">📖 Összefoglaló</button>
+        <button onclick="show('timeline')" id="btn-timeline" class="nav-btn">📅 Idővonal</button>
+        <button onclick="show('vocab-list')" id="btn-vocab-list" class="nav-btn">📜 Fogalomtár</button>
+        <button onclick="show('v-test')" id="btn-v-test" class="nav-btn">✍️ Fogalom Teszt</button>
+        <button onclick="show('source')" id="btn-source" class="nav-btn">🧐 Forráselemzés</button>
+        <button onclick="show('big-test')" id="btn-big-test" class="nav-btn">🏁 20-as Teszt</button>
+        <button onclick="show('facts')" id="btn-facts" class="nav-btn">✨ Érdekességek</button>
+    </nav>
+
+    <main class="card p-8 md:p-12 min-h-[650px]">
+        
+        <section id="pane-summary" class="fade-in">
+            <h2 class="text-4xl mb-8 border-b-4 border-blue-600 pb-4 inline-block">A polgári állam és a modernizáció kora</h2>
+            <div class="space-y-8 text-xl text-slate-900">
+                <p>A 19. század második fele nem csupán technikai újításokat hozott, hanem alapjaiban formálta át az emberi élet kereteit. Az állam, a város és az egyén kapcsolata örökre megváltozott.</p>
+                
+                
+
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="bg-blue-50 p-8 rounded-3xl border-2 border-blue-100">
+                        <h3 class="text-2xl font-bold mb-4">Ipar és Monopolkapitalizmus</h3>
+                        <p>A második ipari forradalom (1870-től) motorja már nem a gőz, hanem az <strong>elektromosság</strong>, az acél és a vegyipar. A szabadversenyt felváltotta a <span class="keyword">monopolkapitalizmus</span>: óriásvállalatok jöttek létre, amelyek uralták a piacot. Megkezdődött a <strong>tőkekivitel</strong>, ami a gyarmatosítás új hullámához vezetett.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-8 rounded-3xl border-2 border-indigo-100">
+                        <h3 class="text-2xl font-bold mb-4 text-indigo-900">Demográfia és Urbanizáció</h3>
+                        <p>A higiéniai viszonyok javulása és az orvostudomány fejlődése miatt bekövetkezett a <strong>demográfiai robbanás</strong>. A lakosság a városokba áramlott (<span class="keyword">urbanizáció</span>). A városok szerkezete átalakult: megjelentek a sugárutak, a közvilágítás és a modern tömegközlekedés.</p>
+                    </div>
+                </div>
+
+                <div class="p-8 bg-slate-50 border-2 border-slate-200 rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-4">A Modern Állam Funkciói</h3>
+                    <p>Az állam szerepköre kiterjedt a társadalom minden szintjére. Megszületett a <strong>szakszerű bürokrácia</strong>: képzett tisztviselők irányították az igazgatást. Az állam legfontosabb új feladatai:</p>
+                    <ul class="list-disc pl-8 space-y-2 mt-4">
+                        <li><strong>Közoktatás:</strong> Az analfabétizmus felszámolása és a nemzeti öntudat erősítése.</li>
+                        <li><strong>Közegészségügy:</strong> Kötelező oltások és járványvédelem bevezetése.</li>
+                        <li><strong>Állami anyakönyvezés:</strong> A születések és házasságok világi nyilvántartása.</li>
+                        <li><strong>Szociálpolitika:</strong> Munkásvédelmi törvények (nyugdíj, biztosítás).</li>
+                    </ul>
+                </div>
+                
+                
+
+                <div class="p-8 bg-blue-50 border-2 border-blue-200 rounded-3xl">
+                    <h3 class="text-2xl font-bold mb-4">Társadalmi Tagozódás</h3>
+                    <p>A feudális rendet felváltotta az osztálytársadalom. Az élen a <strong>nagypolgárság</strong> állt, megjelent a <strong>középosztály</strong> (értelmiség, tisztviselők), a piramis alján pedig az <strong>ipari munkásság</strong> helyezkedett el. Ekkor indult el a nők választójogáért küzdő <span class="keyword">szufragett</span> mozgalom is.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pane-timeline" class="hidden fade-in">
+            <h2 class="text-4xl mb-10">Történelmi Idővonal</h2>
+            <div id="timeline-box" class="space-y-6"></div>
+        </section>
+
+        <section id="pane-vocab-list" class="hidden fade-in">
+            <h2 class="text-4xl mb-10">Kulcsfogalmak</h2>
+            <div id="vocab-grid" class="grid md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <section id="pane-v-test" class="hidden fade-in">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-4xl">Fogalomellenőrző</h2>
+                <div id="v-count" class="bg-blue-600 text-white px-6 py-2 rounded-full font-black">1 / 10</div>
+            </div>
+            <div id="v-quiz-box"></div>
+            <div class="flex justify-between mt-10 border-t-2 pt-6">
+                <button onclick="move('vIdx', -1, renderVTest)" class="font-bold text-blue-600">❮ Előző</button>
+                <button onclick="move('vIdx', 1, renderVTest)" class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black shadow-lg">Következő ❯</button>
+            </div>
+        </section>
+
+        <section id="pane-source" class="hidden fade-in">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-4xl">Forráselemzés</h2>
+                <div id="s-count" class="bg-blue-600 text-white px-6 py-2 rounded-full font-black">1 / 10</div>
+            </div>
+            <div id="source-display" class="source-box font-bold text-lg"></div>
+            <div id="source-quiz-box"></div>
+            <div class="flex justify-between mt-10 border-t-2 pt-6">
+                <button onclick="move('sIdx', -1, renderSource)" class="font-bold text-blue-600">❮ Előző</button>
+                <button onclick="move('sIdx', 1, renderSource)" class="bg-blue-600 text-white px-10 py-4 rounded-2xl font-black shadow-lg">Következő ❯</button>
+            </div>
+        </section>
+
+        <section id="pane-big-test" class="hidden fade-in">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-4xl">🏁 Átfogó Tudáspróba</h2>
+                <div id="t-count" class="bg-slate-900 text-white px-6 py-2 rounded-full font-black">1 / 20</div>
+            </div>
+            <div id="t-quiz-box"></div>
+            <div class="flex justify-between mt-10 border-t-2 pt-6">
+                <button onclick="move('tIdx', -1, renderBigTest)" class="font-bold text-slate-900">❮ Előző</button>
+                <button onclick="move('tIdx', 1, renderBigTest)" class="bg-slate-900 text-white px-10 py-4 rounded-2xl font-black shadow-lg">Következő ❯</button>
+            </div>
+        </section>
+
+        <section id="pane-facts" class="hidden fade-in">
+            <h2 class="text-4xl text-center mb-12">Történelmi Érdekességek</h2>
+            <div id="facts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+const db = {
+    timeline: [
+        { y: "1861", t: "Az Olasz Királyság kikiáltása; az amerikai polgárháború kezdete." },
+        { y: "1865", t: "A polgárháború vége; rabszolgaság eltörlése az USA-ban." },
+        { y: "1867", t: "A kiegyezés: megszületett az Osztrák-Magyar Monarchia." },
+        { y: "1870", t: "Sedani csata; Róma elfoglalásával." },
+        { y: "1871", t: "A Német Császárság kikiáltása Versailles-ban." },
+        { y: "1873", t: "Budapest egyesítése (Pest, Buda és Óbuda)." },
+        { y: "1884", t: "A berlini konferencia: Afrika felosztásának szabályozása." }
+    ],
+    definitions: [
+        { f: "Cenzus", d: "A választójog korlátozása vagyoni, adózási vagy műveltségi feltételekhez kötve." },
+        { f: "Dualizmus", d: "Kétközpontú államszerkezet, ahol két önálló állam közös uralkodóval és közös ügyekkel rendelkezik." },
+        { f: "Urbanizáció", d: "A városi népesség arányának növekedése és a városi életmód elterjedése." },
+        { f: "Emanicipáció", d: "Jogi és társadalmi egyenjogúsg; egy alárendelt csoport felszabadítása." },
+        { f: "Monopólium", d: "Óriásvállalat, amely uralja egy ágazat piacát, megszüntetve a szabad piaci versenyt." },
+        { f: "Bürokrácia", d: "Hivatalnoki kar, amely szakszerűen és szabályozottan irányítja az államot." },
+        { f: "Szakszervezet", d: "A munkások önkéntes érdekvédelmi szervezete a jobb bér és munkakörülmények érdekében." },
+        { f: "Szufragett", d: "A nők választójogáért és egyenjogúságáért küzdő mozgalom tagja a 19-20. század fordulóján." },
+        { f: "Analfabetizmus", d: "Az írni és olvasni tudás hiányának felszámolása a polgári állam egyik fő célja volt." },
+        { f: "Közoktatás", d: "Az állam által irányított és finanszírozott kötelező iskolarendszer minden polgár számára." }
+    ],
+    vTest: [
+        { q: "Mivel korlátozták a választójogot vagyon alapján?", a: "Cenzus", o: ["Vétó", "Cenzus", "Diktátúra"] },
+        { q: "Hogy hívjuk a nők választójogáért küzdő személyeket?", a: "Szufragett", o: ["Szufragett", "Jakobinus", "Luddita"] },
+        { q: "Milyen államszerkezet jött létre a kiegyezéssel?", a: "Dualizmus", o: ["Dualizmus", "Abszolutizmus", "Föderáció"] },
+        { q: "Mi a városiasodás latin neve?", a: "Urbanizáció", o: ["Migráció", "Urbanizáció", "Integráció"] },
+        { q: "Mi az a piaci egyeduralom?", a: "Monopólium", o: ["Kartell", "Monopólium", "Tröszt"] },
+        { q: "Hogy hívjuk a hivatalnoki kart?", a: "Bürokrácia", o: ["Bürokrácia", "Demokrácia", "Anarchia"] },
+        { q: "A munkások érdekvédelmi szerve:", a: "Szakszervezet", o: ["Céh", "Szakszervezet", "Kamara"] },
+        { q: "A népesség robbanásszerű növekedése:", a: "Demográfiai robbanás", o: ["Migráció", "Urbanizáció", "Demográfiai robbanás"] },
+        { q: "Az írni-olvasni tudás hiánya:", a: "Analfabetizmus", o: ["Analfabetizmus", "Emanicipáció", "Liberalizmus"] },
+        { q: "Melyik fogalom jelenti az elnyomott társadalmi rétegek felszabadítását?", a: "Emanicipáció", o: ["Emanicipáció", "Asszimiláció", "Reform"] }
+    ],
+    sources: [
+        { s: "„Minden ember egyenlőnek teremtetett... elidegeníthetetlen joguk az Élet és a Szabadság.”", q: "Melyik dokumentum?", a: "Függetlenségi Nyilatkozat (USA)", o: ["Emberi Jogok Nyilatkozata", "Függetlenségi Nyilatkozat (USA)", "Magna Charta"] },
+        { s: "„Vassal és vérrel kell megoldani a kor nagy kérdéseit.”", q: "Ki mondta?", a: "Bismarck", o: ["Cavour", "Bismarck", "Napóleon"] },
+        { s: "„A delegációk külön üléseznek a közös ügyekben.”", q: "Melyik állam?", a: "Osztrák-Magyar Monarchia", o: ["Német Császárság", "Osztrák-Magyar Monarchia", "Orosz Birodalom"] },
+        { s: "„Az Unió fenntartása a legfőbb célom.”", q: "Ki írta?", a: "Abraham Lincoln", o: ["Jefferson", "Lincoln", "Washington"] },
+        { s: "„Aki 10 forint adót fizet, szavazhat.”", q: "Milyen elv ez?", a: "Cenzus", o: ["Demokrácia", "Cenzus", "Választójog"] },
+        { s: "„Proletárok, egyesüljetek!”", q: "Melyik eszme?", a: "Marxizmus", o: ["Liberalizmus", "Marxizmus", "Humanizmus"] },
+        { s: "„Róma vagy a halál!”", q: "Kihez köthető?", a: "Garibaldi", o: ["Garibaldi", "Mazzini", "Viktor Emánuel"] },
+        { s: "„A gyárak füstje a nemzet ereje.”", q: "Melyik korszak?", a: "Ipari forradalom", o: ["Középkor", "Ipari forradalom", "Barokk"] },
+        { s: "„A kancellár a császárnak felelős.”", q: "Melyik ország?", a: "Német Császárság", o: ["Brit Birodalom", "Német Császárság", "Franciaország"] },
+        { s: "„Zsidó polgártársaink egyenlő jogokat kapnak.”", q: "Fogalom:", a: "Emancipáció", o: ["Asszimiláció", "Emancipáció", "Reform"] }
+    ],
+    bigTest: [
+        { q: "Melyik évben volt a kiegyezés?", a: "1867", o: ["1848", "1849", "1867", "1871"] },
+        { q: "Ki egyesítette a német államokat?", a: "Bismarck", o: ["Metternich", "Bismarck", "Moltke", "Wilmos"] },
+        { q: "Honnan indult az olasz egység?", a: "Piemont", o: ["Piemont", "Nápoly", "Róma", "Velence"] },
+        { q: "Ki találta fel a telefont?", a: "Bell", o: ["Edison", "Bell", "Morse", "Tesla"] },
+        { q: "Melyik csata döntötte el a német egységet (1870)?", a: "Sedan", o: ["Königgrätz", "Sedan", "Waterloo", "Lipcse"] },
+        { q: "Mi volt a szufragettek célja?", a: "Női választójog", o: ["Női választójog", "8 órás munkaidő", "Földosztás", "Adócsökkentés"] },
+        { q: "Ki volt az USA elnöke a polgárháború alatt?", a: "Lincoln", o: ["Washington", "Grant", "Lincoln", "Jackson"] },
+        { q: "Melyik városban kiáltották ki a Német Császárságot?", a: "Versailles", o: ["Berlin", "Versailles", "Frankfurt", "München"] },
+        { q: "Mi az urbanizáció lényege?", a: "Városiasodás", o: ["Iparosodás", "Városiasodás", "Népesedés", "Kivándorlás"] },
+        { q: "Mikor egyesült Budapest?", a: "1873", o: ["1867", "1872", "1873", "1896"] },
+        { q: "Milyen energia vált meghatározóvá (2. ipari forr.)?", a: "Elektromosság", o: ["Gőz", "Szén", "Elektromosság", "Atom"] },
+        { q: "Mi a monopólium célja?", a: "Verseny kiiktatása", o: ["Szabad verseny", "Verseny kiiktatása", "Adózás", "Export"] },
+        { q: "Ki volt Erzsébet királyné?", a: "Sissi", o: ["Mária", "Sissi", "Victoria", "Antónia"] },
+        { q: "Melyik országban volt az első gőzmetró?", a: "Nagy-Britannia", o: ["USA", "Franciaország", "Nagy-Britannia", "Magyarország"] },
+        { q: "Mi az abolíció?", a: "Rabszolga-felszabadítás", o: ["Választójog", "Rabszolga-felszabadítás", "Adóreform", "Vám"] },
+        { q: "Ki fedezte fel az elektromágneses indukciót?", a: "Faraday", o: ["Watt", "Faraday", "Ampére", "Tesla"] },
+        { q: "A kiegyezés utáni Magyarország pénze:", a: "Korona", o: ["Forint", "Tallér", "Korona", "Dukát"] },
+        { q: "Melyik állam vette át az egyházi anyakönyvezést?", a: "Polgári állam", o: ["Abszolutista állam", "Feudális állam", "Polgári állam", "Teokrácia"] },
+        { q: "Mi volt a 19. századi népességrobbanás oka?", a: "Közegészségügy javulása", o: ["Háborúk hiánya", "Közegészségügy javulása", "Nagyobb adók", "Mezőgazdaság gépesítése"] },
+        { q: "Kossuth amerikai fogadtatása:", a: "Capitolium", o: ["Fehér Ház", "Capitolium", "Wall Street", "Szabadság-szobor"] }
+    ],
+    facts: [
+        { t: "Kék és a szürkeegyenruha", d: "Az amerikai polgárháborúban az északiak kék egyenruháit modern gyárakban, tömegtermeléssel állították elő. Ezzel szemben a déliek szürke ruhái gyakran házi szőttesek voltak, amelyek festékhiány miatt hamar sárgásbarnává koptak." },
+        { t: "Erzsébet királyné diplomáciája", d: "Sissi folyékonyan beszélt magyarul,aktív közbenjárása kulcsszerepet játszott abban, hogy a bécsi udvar és a magyar vezetők végül megkössék a kiegyezést." },
+        { t: "Bismarck és a társadalombiztosítás", d: "Bismarck kancellár vezette be a világon az első modern szociális hálót (betegbiztosítás, nyugdíj). Célja nem csupán a segítségnyújtás volt, hanem az, hogy a jóléti intézkedésekkel gyengítse a megerősödő munkásmozgalmakat." },
+        { t: "A londoni metró hajnala", d: "A világ első földalatti vasútja 1863-ban nyílt meg Londonban. Mivel ekkor még gőzmozdonyok húzták a szerelvényeket, az alagutakban hatalmas volt a füst és a korom, ami ellen különleges szellőzőnyílásokkal próbáltak védekezni." },
+        { t: "Kossuth mint amerikai hős", d: "Kossuth Lajos 1851-es amerikai körútja során elképesztő népszerűségnek örvendett. Ő volt a második külföldi a történelemben (Lafayette után), akit az a megtiszteltetés ért, hogy beszédet mondhatott az amerikai Kongresszus előtt." },
+        { t: "Tesla és az 'áramháború'", d: "Edison (egyenáram) és Tesla (váltóáram) között éles piaci küzdelem zajlott. Edison, hogy bebizonyítsa vetélytársa rendszerének veszélyességét, látványos bemutatókat tartott, sőt közreműködött a villamosszék feltalálásában is – végül mégis Tesla rendszere győzött." }
+    ]
+};
+
+let state = { sIdx: 0, tIdx: 0, vIdx: 0 };
+
+function show(pane) {
+    document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(`pane-${pane}`).classList.remove('hidden');
+    document.getElementById(`btn-${pane}`).classList.add('active');
+    if(pane === 'timeline') renderTimeline();
+    if(pane === 'vocab-list') renderVocab();
+    if(pane === 'v-test') renderVTest();
+    if(pane === 'source') renderSource();
+    if(pane === 'big-test') renderBigTest();
+    if(pane === 'facts') renderFacts();
+}
+
+function renderTimeline() {
+    document.getElementById('timeline-box').innerHTML = db.timeline.map(i => `
+        <div class="flex items-center space-x-6 p-6 bg-blue-50 rounded-2xl border-l-8 border-blue-600">
+            <span class="text-3xl font-black text-blue-700 min-w-[100px]">${i.y}</span>
+            <p class="text-xl font-bold text-slate-900">${i.t}</p>
+        </div>`).join('');
+}
+
+function renderVocab() {
+    document.getElementById('vocab-grid').innerHTML = db.definitions.map(i => `
+        <div class="p-6 bg-slate-50 rounded-2xl border-2 border-slate-200">
+            <h4 class="font-black text-blue-900 text-xl mb-2">${i.f}</h4>
+            <p class="text-slate-900 font-semibold">${i.d}</p>
+        </div>`).join('');
+}
+
+function renderVTest() {
+    const item = db.vTest[state.vIdx];
+    document.getElementById('v-count').innerText = `${state.vIdx + 1} / 10`;
+    document.getElementById('v-quiz-box').innerHTML = `
+        <p class="text-2xl font-black mb-8 text-blue-900">${item.q}</p>
+        <div class="grid gap-3">${item.o.map(opt => `<button onclick="check(this, '${opt}', '${item.a}')" class="quiz-opt">${opt}</button>`).join('')}</div>
+        <div class="mt-6 p-6 rounded-2xl hidden font-black text-center fb"></div>`;
+}
+
+function renderSource() {
+    const item = db.sources[state.sIdx];
+    document.getElementById('s-count').innerText = `${state.sIdx + 1} / 10`;
+    document.getElementById('source-display').innerText = item.s;
+    document.getElementById('source-quiz-box').innerHTML = `
+        <p class="text-xl font-bold mb-6 text-blue-800">${item.q}</p>
+        <div class="grid gap-3">${item.o.map(opt => `<button onclick="check(this, '${opt}', '${item.a}')" class="quiz-opt">${opt}</button>`).join('')}</div>
+        <div class="mt-6 p-6 rounded-2xl hidden font-black text-center fb"></div>`;
+}
+
+function renderBigTest() {
+    const item = db.bigTest[state.tIdx];
+    document.getElementById('t-count').innerText = `${state.tIdx + 1} / 20`;
+    document.getElementById('t-quiz-box').innerHTML = `
+        <p class="text-2xl font-black mb-8 text-blue-900">${item.q}</p>
+        <div class="grid gap-3">${item.o.map(opt => `<button onclick="check(this, '${opt}', '${item.a}')" class="quiz-opt">${opt}</button>`).join('')}</div>
+        <div class="mt-6 p-6 rounded-2xl hidden font-black text-center fb"></div>`;
+}
+
+function renderFacts() {
+    document.getElementById('facts-grid').innerHTML = db.facts.map(i => `
+        <div class="p-8 bg-blue-50 rounded-3xl border-2 border-blue-200 shadow-sm transition-transform hover:scale-105">
+            <h4 class="font-black text-blue-800 mb-4 uppercase text-xs tracking-widest border-b border-blue-200 pb-2">${i.t}</h4>
+            <p class="text-md font-bold text-slate-900 leading-relaxed">${i.d}</p>
+        </div>`).join('');
+}
+
+function check(btn, selected, correct) {
+    const isCorrect = selected === correct;
+    const fb = btn.parentElement.nextElementSibling;
+    fb.classList.remove('hidden');
+    fb.innerText = isCorrect ? "Helyes! ✨" : `Helytelen. Helyesen: ${correct}`;
+    fb.className = `mt-6 p-6 rounded-2xl font-black text-center ${isCorrect ? 'bg-emerald-500 text-white' : 'bg-rose-600 text-white'}`;
+    btn.parentElement.querySelectorAll('button').forEach(b => b.disabled = true);
+}
+
+function move(key, dir, func) {
+    const listLen = key === 'sIdx' ? db.sources.length : (key === 'vIdx' ? db.vTest.length : db.bigTest.length);
+    state[key] = Math.max(0, Math.min(listLen - 1, state[key] + dir));
+    func();
+}
+
+window.onload = () => show('summary');
+</script>
+</body>
+</html>
